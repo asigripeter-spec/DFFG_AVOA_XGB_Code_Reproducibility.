@@ -3,64 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Name and Age</title>
-<meta name="claude:search" content="A simple sign-up form that collects a person's name and age. Each visitor fills in two fields and saves their entry; the owner sees a table of every response with a count and average age. Plain, calm single-column form like a registration card or survey.">
+<title>Sign-up form</title>
+<meta name="description" content="Enter your name, age and email.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: plain, friendly, efficient — a registration desk.
-   IDEA: a printed registration card you fill in and hand over.
-   PICTURE: the form itself, one calm column, at the top.
-   COLOUR and TYPE: pale pink ground, near-black ink, teal action, claret for errors; Libre Franklin.
-   LAYOUT: card first, then your saved entry, then the responses table for the owner. */
 :root{color-scheme:light dark;
-  --bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f3ebe7);--card:light-dark(#fff,#2a201c);
-  --line:light-dark(#e8c9c0,#4a3a33);--muted:light-dark(#6b5f5a,#b8a9a2);
-  --teal:light-dark(#0d7680,#4fb3bc);--claret:light-dark(#990f3d,#f0708f)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+  --bg:#ffe3dc;--ink:#1a1817;--card:#fff;--line:#e8c9c0;--muted:#6b5f5a;--teal:#0d7680;--claret:#990f3d}
+@media(prefers-color-scheme:dark){:root{--bg:#1c1512;--ink:#f3ebe7;--card:#2a201c;--line:#4a3a33;--muted:#b8a9a2;--teal:#4fb3bc;--claret:#f0708f}}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
-main{max-width:560px;margin:0 auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif}
+.band{padding:clamp(28px,6vw,72px) max(5vw,16px)}
+main{max-width:520px;margin:0 auto}
 h1{font-weight:800;font-size:clamp(32px,6vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
 .lede{color:var(--muted);margin:0 0 24px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,4vw,32px);box-shadow:0 10px 30px -18px rgba(60,20,10,.35)}
 label{display:block;font-weight:600;margin-bottom:6px}
-.field{margin-bottom:20px}
+.field{margin-bottom:18px}
 input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px}
 input:focus{outline:3px solid color-mix(in srgb,var(--teal) 35%,transparent);border-color:var(--teal)}
 input[aria-invalid=true]{border-color:var(--claret)}
 .err{color:var(--claret);font-size:14px;margin-top:6px;min-height:1.2em}
-.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-button{font:inherit;font-weight:600;min-height:48px;padding:0 22px;border-radius:10px;border:0;cursor:pointer}
-.primary{background:var(--teal);color:#fff}
-.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+button{font:inherit;font-weight:600;min-height:48px;padding:0 24px;border-radius:10px;border:0;cursor:pointer;background:var(--teal);color:#fff;width:100%}
 button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-button:disabled{opacity:.55;cursor:default}
-.status{font-size:14px;color:var(--muted)}
-.status.ok{color:var(--teal)}.status.bad{color:var(--claret)}
-.saved{margin-top:20px;padding:14px 16px;border-radius:10px;background:color-mix(in srgb,var(--teal) 10%,transparent);display:none}
-.saved b{font-weight:800}
-h2{font-size:22px;margin:40px 0 4px}
-.stats{display:flex;gap:28px;margin:12px 0 16px;flex-wrap:wrap}
-.stat b{display:block;font-size:32px;font-weight:800;line-height:1.1}
-.stat span{color:var(--muted);font-size:14px}
-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line)}
-th{font-size:14px;color:var(--muted);font-weight:600}
-td.n,th.n{text-align:right;white-space:nowrap}
-tr:last-child td{border-bottom:0}
-.empty{color:var(--muted);padding:16px 0}
-#all{display:none}
+button:disabled{opacity:.6;cursor:default}
+.status{font-size:15px;margin-top:14px;min-height:1.4em;text-align:center}
+.status.bad{color:var(--claret)}
+.done{text-align:center;padding:12px 0}
+.done h2{font-size:26px;margin:0 0 6px}
+.done p{color:var(--muted);margin:0 0 18px}
+.link{background:none;color:var(--teal);width:auto;min-height:44px;text-decoration:underline}
 .note{font-size:13px;color:var(--muted);margin-top:18px}
-@media(prefers-reduced-motion:no-preference){.saved{animation:in .3s ease}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
-@media(max-width:600px){table{font-size:13px}}
 </style>
 </head>
 <body>
 <div class="band"><main>
-  <h1>Tell us about you</h1>
-  <p class="lede">Two quick questions. You can change your answer any time.</p>
+  <h1>Sign up</h1>
+  <p class="lede">Please enter your name, age and email.</p>
 
   <form class="card" id="f" novalidate>
     <div class="field">
@@ -73,117 +53,76 @@ tr:last-child td{border-bottom:0}
       <input id="age" name="age" type="number" inputmode="numeric" min="0" max="130" step="1" required>
       <div class="err" id="ageErr" aria-live="polite"></div>
     </div>
-    <div class="row">
-      <button class="primary" id="submit" type="submit">Save my entry</button>
-      <button class="ghost" id="clear" type="button">Clear</button>
-      <span class="status" id="status" aria-live="polite">Connecting…</span>
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" maxlength="120" required>
+      <div class="err" id="emailErr" aria-live="polite"></div>
     </div>
-    <div class="saved" id="saved" aria-live="polite"></div>
+    <!-- Spam trap: people never see or fill this field -->
+    <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+    <button id="submit" type="submit">Submit</button>
+    <div class="status" id="status" aria-live="polite"></div>
   </form>
-  <p class="note">Only you and the page's owner can see your entry.</p>
 
-  <section id="all">
-    <h2>All responses</h2>
-    <div class="stats">
-      <div class="stat"><b id="count">0</b><span>responses</span></div>
-      <div class="stat"><b id="avg">–</b><span>average age</span></div>
-      <div class="stat"><b id="range">–</b><span>age range</span></div>
-    </div>
-    <div id="tableWrap"></div>
-  </section>
+  <div class="card done" id="done" hidden>
+    <h2>Thank you!</h2>
+    <p>Your details have been received.</p>
+    <button class="link" id="again" type="button">Submit another response</button>
+  </div>
+
+  <p class="note">Your answers are sent privately to the form's owner and are not shown on this page.</p>
 </main></div>
 
 <script>
 {
-const $ = id => document.getElementById(id);
-const f = $('f'), nameEl = $('name'), ageEl = $('age'), statusEl = $('status'), savedEl = $('saved'), submitBtn = $('submit');
-let db = null, uid = null, mine = null;
+// Paste your Google Apps Script web app URL here (see README.md).
+const SCRIPT_URL = '';
 
-const setStatus = (t, cls = '') => { statusEl.textContent = t; statusEl.className = 'status ' + cls; };
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+const f = $('f'), btn = $('submit'), statusEl = $('status');
+const fields = {
+  name:  { el: $('name'),  err: $('nameErr'),  check: v => v.length >= 2 ? '' : 'Please enter your name.' },
+  age:   { el: $('age'),   err: $('ageErr'),   check: v => /^\d{1,3}$/.test(v) && +v <= 130 ? '' : 'Enter a whole number from 0 to 130.' },
+  email: { el: $('email'), err: $('emailErr'), check: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'Enter a valid email address.' }
+};
 
 function validate() {
-  const name = nameEl.value.trim().replace(/\s+/g, ' ');
-  const ageRaw = ageEl.value.trim();
-  const age = Number(ageRaw);
-  let ok = true;
-  if (name.length < 2) { $('nameErr').textContent = 'Please enter your name.'; nameEl.setAttribute('aria-invalid', 'true'); ok = false; }
-  else { $('nameErr').textContent = ''; nameEl.removeAttribute('aria-invalid'); }
-  if (ageRaw === '' || !Number.isInteger(age) || age < 0 || age > 130) { $('ageErr').textContent = 'Enter a whole number from 0 to 130.'; ageEl.setAttribute('aria-invalid', 'true'); ok = false; }
-  else { $('ageErr').textContent = ''; ageEl.removeAttribute('aria-invalid'); }
-  return ok ? { name, age } : null;
+  let first = null; const data = {};
+  for (const [k, fd] of Object.entries(fields)) {
+    const v = fd.el.value.trim().replace(/\s+/g, ' ');
+    const msg = fd.check(v);
+    fd.err.textContent = msg;
+    if (msg) { fd.el.setAttribute('aria-invalid', 'true'); first = first || fd.el; }
+    else fd.el.removeAttribute('aria-invalid');
+    data[k] = v;
+  }
+  if (first) { first.focus(); return null; }
+  return data;
 }
+for (const fd of Object.values(fields)) fd.el.addEventListener('input', () => {
+  if (fd.el.getAttribute('aria-invalid')) { const m = fd.check(fd.el.value.trim()); fd.err.textContent = m; if (!m) fd.el.removeAttribute('aria-invalid'); }
+});
 
-function showMine(d) {
-  mine = d;
-  if (!d) { savedEl.style.display = 'none'; return; }
-  savedEl.style.display = 'block';
-  const when = d.at ? new Date(d.at).toLocaleString() : '';
-  savedEl.innerHTML = 'Saved: <b>' + esc(d.name) + '</b>, age <b>' + esc(d.age) + '</b>' + (when ? ' <span class="status">· ' + esc(when) + '</span>' : '');
-  submitBtn.textContent = 'Update my entry';
-}
+const setStatus = (t, bad) => { statusEl.textContent = t; statusEl.className = 'status' + (bad ? ' bad' : ''); };
 
 f.addEventListener('submit', async e => {
   e.preventDefault();
-  const v = validate();
-  if (!v) return;
-  if (!db || !uid) { setStatus('Saving needs you to be signed in to Claude.', 'bad'); return; }
-  submitBtn.disabled = true; setStatus('Saving…');
+  const data = validate();
+  if (!data) return;
+  if ($('website').value) { f.hidden = true; $('done').hidden = false; return; } // bot
+  if (!SCRIPT_URL) { setStatus('This form is not connected yet. The owner needs to add the script URL.', true); return; }
+  btn.disabled = true; setStatus('Sending…');
   try {
-    const entry = { name: v.name, age: v.age, at: Date.now() };
-    await db.doc('entries/' + uid).set(entry);
-    showMine(entry); setStatus('Saved. Thank you!', 'ok');
+    const res = await fetch(SCRIPT_URL, { method: 'POST', body: new URLSearchParams(data) });
+    const out = await res.json();
+    if (!out.ok) throw new Error(out.error || 'Server error');
+    f.reset(); f.hidden = true; $('done').hidden = false; setStatus('');
   } catch (err) {
-    setStatus('Could not save: ' + (err && err.message ? err.message : 'try again'), 'bad');
-  } finally { submitBtn.disabled = false; }
+    setStatus('Sorry, your response could not be sent. Please try again.', true);
+  } finally { btn.disabled = false; }
 });
 
-$('clear').addEventListener('click', () => {
-  f.reset(); ['nameErr', 'ageErr'].forEach(i => $(i).textContent = '');
-  nameEl.removeAttribute('aria-invalid'); ageEl.removeAttribute('aria-invalid'); nameEl.focus();
-});
-[nameEl, ageEl].forEach(el => el.addEventListener('input', () => { if (el.getAttribute('aria-invalid')) validate(); }));
-
-function renderAll(rows) {
-  $('all').style.display = 'block';
-  $('count').textContent = rows.length;
-  if (!rows.length) {
-    $('avg').textContent = '–'; $('range').textContent = '–';
-    $('tableWrap').innerHTML = '<p class="empty">No responses yet.</p>'; return;
-  }
-  const ages = rows.map(r => Number(r.age)).filter(Number.isFinite);
-  $('avg').textContent = ages.length ? (ages.reduce((a, b) => a + b, 0) / ages.length).toFixed(1) : '–';
-  $('range').textContent = ages.length ? Math.min(...ages) + '–' + Math.max(...ages) : '–';
-  rows.sort((a, b) => (b.at || 0) - (a.at || 0));
-  $('tableWrap').innerHTML = '<table><thead><tr><th>Name</th><th class="n">Age</th><th class="n">Submitted</th></tr></thead><tbody>' +
-    rows.map(r => '<tr><td>' + esc(r.name) + '</td><td class="n">' + esc(r.age) + '</td><td class="n">' +
-      esc(r.at ? new Date(r.at).toLocaleDateString() : '') + '</td></tr>').join('') + '</tbody></table>';
-}
-
-(async () => {
-  const timer = setTimeout(() => setStatus('Still connecting… you can fill in the form meanwhile.'), 10000);
-  try {
-    const [d, user] = await Promise.all([claude.use('db'), claude.use('user')]);
-    if (!d || !user) { clearTimeout(timer); setStatus('Sign in to Claude to save your entry.', 'bad'); return; }
-    db = d; uid = await user.id();
-    const snap = await db.doc('entries/' + uid).get();
-    clearTimeout(timer);
-    if (snap.exists) {
-      const v = snap.data();
-      nameEl.value = v.name || ''; ageEl.value = v.age ?? '';
-      showMine(v);
-    }
-    setStatus('Ready.');
-    // Only the owner and Editors can read every entry; others get an error and the table stays hidden.
-    const unsubAll = db.collection('entries').onSnapshot(
-      qs => renderAll(qs.docs.map(s => s.data())),
-      () => { $('all').style.display = 'none'; }
-    );
-  } catch (err) {
-    clearTimeout(timer);
-    setStatus('Could not connect: ' + (err && err.message ? err.message : 'unknown error'), 'bad');
-  }
-})();
+$('again').addEventListener('click', () => { $('done').hidden = true; f.hidden = false; fields.name.el.focus(); });
 }
 </script>
 </body>
