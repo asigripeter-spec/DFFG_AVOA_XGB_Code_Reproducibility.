@@ -112,13 +112,19 @@ f.addEventListener('submit', async e => {
   if ($('website').value) { f.hidden = true; $('done').hidden = false; return; } // bot
   if (!SCRIPT_URL) { setStatus('This form is not connected yet. The owner needs to add the script URL.', true); return; }
   btn.disabled = true; setStatus('Sending…');
+  let reason = '';
   try {
-    const res = await fetch(SCRIPT_URL, { method: 'POST', body: new URLSearchParams(data) });
-    const out = await res.json();
-    if (!out.ok) throw new Error(out.error || 'Server error');
+    let res;
+    try { res = await fetch(SCRIPT_URL, { method: 'POST', body: new URLSearchParams(data) }); }
+    catch (_) { reason = 'could not reach the script (check "Who has access" is set to Anyone)'; throw _; }
+    const text = await res.text();
+    let out;
+    try { out = JSON.parse(text); }
+    catch (_) { reason = 'the script did not answer with data (HTTP ' + res.status + ')'; throw _; }
+    if (!out.ok) { reason = out.error || 'server error'; throw new Error(reason); }
     f.reset(); f.hidden = true; $('done').hidden = false; setStatus('');
   } catch (err) {
-    setStatus('Sorry, your response could not be sent. Please try again.', true);
+    setStatus('Sorry, your response could not be sent. Please try again.' + (reason ? ' (Reason: ' + reason + ')' : ''), true);
   } finally { btn.disabled = false; }
 });
 
